@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "name": "Two club demonstration",
+  "league": {
+    "name": "Harbour League",
+    "country": "Fictional Isles"
+  },
+  "ratingScale": 20,
+  "clubs": [
+    {
+      "name": "Harbour Athletic",
+      "stadium": "Harbour Park",
+      "capacity": 12000,
+      "reputation": 12,
+      "budget": 4000,
+      "staff": [
+        {
+          "name": "Coach Alden",
+          "rating": 12
+        }
+      ],
+      "players": [
+        {
+          "name": "Aren GK 1",
+          "age": 22,
+          "position": "GK",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren LB 2",
+          "age": 23,
+          "position": "LB",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren CB 3",
+          "age": 24,
+          "position": "CB",
+          "rating": 14,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren CB 4",
+          "age": 25,
+          "position": "CB",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren RB 5",
+          "age": 26,
+          "position": "RB",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren CDM 6",
+          "age": 27,
+          "position": "CDM",
+          "rating": 14,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren CM 7",
+          "age": 28,
+          "position": "CM",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren CAM 8",
+          "age": 29,
+          "position": "CAM",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren LW 9",
+          "age": 30,
+          "position": "LW",
+          "rating": 14,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren RW 10",
+          "age": 31,
+          "position": "RW",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Aren ST 11",
+          "age": 22,
+          "position": "ST",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meadow Rovers",
+      "stadium": "Meadow Park",
+      "capacity": 13000,
+      "reputation": 13,
+      "budget": 4000,
+      "staff": [
+        {
+          "name": "Coach Berrin",
+          "rating": 12
+        }
+      ],
+      "players": [
+        {
+          "name": "Bren GK 1",
+          "age": 22,
+          "position": "GK",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren LB 2",
+          "age": 23,
+          "position": "LB",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren CB 3",
+          "age": 24,
+          "position": "CB",
+          "rating": 14,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren CB 4",
+          "age": 25,
+          "position": "CB",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren RB 5",
+          "age": 26,
+          "position": "RB",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren CDM 6",
+          "age": 27,
+          "position": "CDM",
+          "rating": 14,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren CM 7",
+          "age": 28,
+          "position": "CM",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren CAM 8",
+          "age": 29,
+          "position": "CAM",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren LW 9",
+          "age": 30,
+          "position": "LW",
+          "rating": 14,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren RW 10",
+          "age": 31,
+          "position": "RW",
+          "rating": 12,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        },
+        {
+          "name": "Bren ST 11",
+          "age": 22,
+          "position": "ST",
+          "rating": 13,
+          "attributes": {
+            "passing": 13,
+            "stamina": 14
+          }
+        }
+      ]
+    }
+  ]
+}

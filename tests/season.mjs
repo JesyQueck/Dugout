@@ -1,0 +1,9 @@
+import 'fake-indexeddb/auto';
+import assert from 'node:assert/strict';
+import {newCareer,nextRound,advance,matchInput,recordMatch,finishRound,table,seasonOver,startNextSeason} from '../dist/game/career.js';
+import {save,load,listSaves} from '../dist/game/saves.js';
+import {MatchEngine} from '../dist/simulation/match/engine.js';
+function create(){return newCareer(42,'club-11','Test Manager');}
+async function season(saveMid){const s=create();let rounds=0;while(!seasonOver(s)){const round=nextRound(s);assert.equal(round.length,10);assert.equal(advance(s).date,round[0].date);for(const f of round){const input=matchInput(s,f);input.ai=true;input.aiSides=['home','away'];recordMatch(s,f.id,new MatchEngine(input).finish());}finishRound(s);rounds++;if(saveMid&&rounds===19){await save('mid','Midseason',s);const copy=await load('mid');assert.deepEqual(copy,s);}}
+assert.equal(rounds,38);assert.equal(s.world.season.fixtures.filter(f=>f.played).length,380);const t=table(s);assert.equal(t.reduce((a,r)=>a+r.played,0),760);assert.ok(t.every(r=>r.played===38&&r.won+r.drawn+r.lost===38&&r.points===r.won*3+r.drawn));assert.equal(t.reduce((a,r)=>a+r.gf,0),t.reduce((a,r)=>a+r.ga,0));await save(saveMid?'full':'second','Season',s);assert.deepEqual(await load(saveMid?'full':'second'),s);return s;}
+const started=performance.now();const a=await season(true),b=await season(false);assert.deepEqual(a,b);assert.equal((await listSaves()).length,3);const age=a.world.players[a.world.clubs[a.userClubId].squad[0]].age;startNextSeason(a);assert.equal(a.world.season.fixtures.length,380);assert.ok(a.world.season.fixtures.every(f=>!f.played));assert.equal(a.world.players[a.world.clubs[a.userClubId].squad[0]].age,age+1);console.log(`Two deterministic AI-only full seasons, table sums, fixture counts, IndexedDB round trips and rollover passed (${((performance.now()-started)/1000).toFixed(1)}s).`);

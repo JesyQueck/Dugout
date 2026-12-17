@@ -1,0 +1,10 @@
+import { build } from 'esbuild';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+const worker=await build({entryPoints:['src/game/engineWorker.ts'],bundle:true,write:false,format:'iife',target:'es2020'});
+const app=async(file)=>build({entryPoints:['src/ui/app.ts'],bundle:true,write:false,format:'iife',target:'es2020',define:{__MATCH_WORKER_SOURCE__:JSON.stringify(worker.outputFiles[0].text),__MATCH_WORKER_FILE__:JSON.stringify(file)}});
+const result=await app('');const hosted=await app('worker.js');
+const script=result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const template=await readFile('src/ui/template.html','utf8');
+await writeFile('index.html',template.replace('<!-- APP_SCRIPT -->',`<script>${script}</script>`));
+await mkdir('static',{recursive:true});await writeFile('static/index.html',template.replace('<!-- APP_SCRIPT -->','<script src="app.js"></script>'));await writeFile('static/app.js',hosted.outputFiles[0].text);await writeFile('static/worker.js',worker.outputFiles[0].text);
+console.log('Built standalone index.html and static/index.html + static/app.js');

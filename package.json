@@ -1,0 +1,28 @@
+{
+  "name": "dugout",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dugout: offline football manager",
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "watch": "tsc --watch",
+    "smoke": "node --input-type=module -e \"import('./dist/data/worldGenerator.js').then(m=>{const w=m.generateWorld(42);console.log('clubs:',Object.keys(w.clubs).length,'players:',Object.keys(w.players).length,'staff:',Object.keys(w.staff).length,'fixtures:',w.season.fixtures.length);const c=w.clubs[w.league.clubs[0]];console.log('club:',c.name,'squad:',c.squad.length,'staff:',c.staff.length);})\"",
+    "test": "npm run build && npm run check:engine-constants && node tests/world.mjs && node tests/match.mjs && node tests/worker.mjs && node tests/import.mjs",
+    "calibrate": "npm run build && node tests/calibrate.mjs",
+    "check:engine-constants": "node tests/check-engine-constants.mjs",
+    "test:strength": "npm run build && node tests/strength.mjs",
+    "validate:2c": "npm run build && node tests/validate-2c.mjs",
+    "test:season": "npm run build && node tests/season.mjs",
+    "test:browser": "npm run build && node tests/ui-3d.mjs && node tests/compat-3d.mjs",
+    "test:fallback": "npm run build && node tests/fallback-3b.mjs",
+    "test:playtest": "npm run build && node tests/playtest-3b.mjs",
+    "test:full-ui": "npm run build && node tests/full-ui-3d.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.9",
+    "playwright": "^1.66.0",
+    "typescript": "^5.5.4"
+  }
+}
