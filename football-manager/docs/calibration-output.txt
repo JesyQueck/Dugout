@@ -1,0 +1,21 @@
+Equal teams, full mode: 1000 matches, 108.7 ms/match
+Equal teams, fast mode: 1000 matches, 0.08 ms/match
+Stronger home team (+10 attribute points), full mode: 1000 matches
+
+Metric                   Full       Fast    Target      Full result
+Goals / match              2.15       2.85    2.6–2.9   FAIL
+Shots / team              10.90      12.99    11.0–14.0   FAIL
+On target / team           3.38       4.52    4.0–5.0   FAIL
+xG / match                 2.20       2.86    2.6–2.9   FAIL
+Home possession %         52.07      50.00    48.0–52.0   FAIL
+Pass accuracy %           73.80      82.00    78.0–85.0   FAIL
+Fouls / match             23.37      23.11    20.0–26.0   PASS
+Yellow / match             3.58       3.71    3.0–4.5   PASS
+Red / match                0.14       0.10    0.05–0.15   PASS
+Corners / match           10.04       9.96    9.0–11.0   PASS
+Home win %                39.10      44.90    41.0–47.0   FAIL
+Draw %                    29.20      24.10    23.0–29.0   FAIL
+Away win %                31.70      31.00    27.0–33.0   PASS
+
+Stronger home win 46.7%, draw 27.6%, away win 25.7%.
+Fast/full averages are displayed side by side; PASS/FAIL applies to full-mode target ranges.

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {createGroupTournament,createKnockoutCup,recordGroupScore,advanceTournament,recordTie} from '../dist/simulation/world/tournament.js';
+const groups={a:['a1','a2','a3','a4'],b:['b1','b2','b3','b4']},points={win:3,draw:1,loss:0};
+let t=createGroupTournament('continental',groups,2,1,points,18);assert.equal(t.groupMatches.length,12);assert.throws(()=>advanceTournament(t));
+for(const m of t.groupMatches)t=recordGroupScore(t,m.id,{home:1,away:0});assert.throws(()=>recordGroupScore(t,t.groupMatches[0].id,{home:0,away:0}));
+t=advanceTournament(t);assert.equal(t.ties.length,2);assert.throws(()=>advanceTournament(t));
+while(t.phase!=='complete'){for(const tie of t.ties)t=recordTie(t,tie.id,{regulation:{home:1,away:0},replayAllowed:false});t=advanceTournament(t)}assert(t.championId);assert.throws(()=>advanceTournament(t));
+let cup=createKnockoutCup('cup',['a','b','c','d','e'],123);assert.equal(cup.byes.length,1);assert.throws(()=>recordTie(cup,cup.ties[0].id,{regulation:{home:0,away:0},replayAllowed:false}));while(cup.phase!=='complete'){for(const tie of cup.ties)cup=recordTie(cup,tie.id,{regulation:{home:0,away:0},replayAllowed:false,extraTime:{home:0,away:0},penalties:{home:5,away:4}});cup=advanceTournament(cup)}assert(['a','b','c','d','e'].includes(cup.championId));
+assert.throws(()=>createGroupTournament('bad',{a:['a','b'],b:['b','c']},1,1,points,1));
+console.log('Phase 1 tournament prototype: group qualification, knockout progression, byes and cup champions passed.');

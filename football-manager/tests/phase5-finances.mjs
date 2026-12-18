@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {newCareer,availableClubs,migrateCareer,advanceFinances,recordMatch,matchInput} from '../dist/game/career.js';
+import {simulateFast} from '../dist/simulation/match/fast.js';
+import {monthlyCashflow,gateReceipts} from '../dist/simulation/finances/cashflow.js';
+const s=newCareer(42,availableClubs(42)[0].id,'Tester'),club=s.world.clubs[s.userClubId],players=club.squad.map(id=>s.world.players[id]),staff=club.staff.map(id=>s.world.staff[id]);assert.equal(s.version,10);const old=structuredClone(s);old.version=5;delete old.financeLedger;assert.deepEqual(migrateCareer(old).financeLedger,[]);
+const base=club.finances.balance,month=monthlyCashflow(club,players,staff);advanceFinances(s,'2026-08-15','2026-10-03');assert(Math.abs(club.finances.balance-(base+month.net*2))<1e-7);assert.equal(s.financeLedger.length,2);advanceFinances(s,'2026-08-15','2026-10-03');assert.equal(s.financeLedger.length,2);assert(Math.abs(club.finances.balance-(base+month.net*2))<1e-7);
+const better=structuredClone(club),worse=structuredClone(club);better.fanMood=100;worse.fanMood=0;assert(gateReceipts(better)>gateReceipts(worse));const more=structuredClone(players);more[0].contract.wage+=10;assert(monthlyCashflow(club,more,staff).net<month.net);
+const f=s.world.season.fixtures.find(f=>f.homeClubId===s.userClubId),r=simulateFast(matchInput(s,f)),balance=club.finances.balance,gate=gateReceipts(club);recordMatch(s,f.id,r);assert(Math.abs(club.finances.balance-balance-gate)<1e-7);assert(s.financeLedger.some(e=>e.id===`gate:${f.id}`));assert.throws(()=>recordMatch(s,f.id,r));console.log('Phase 5 finances: monthly cash flow, gate receipts, no duplicate charges and v5 migration passed.');

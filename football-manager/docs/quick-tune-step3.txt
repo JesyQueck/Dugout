@@ -1,0 +1,30 @@
+
+> football-manager@0.1.0 calibrate
+> npm run build && node tests/calibrate.mjs
+
+
+> football-manager@0.1.0 build
+> tsc && node scripts/build.mjs
+
+Built self-contained index.html
+Equal teams, full mode: 1000 matches, 142.4 ms/match
+Equal teams, fast mode: 1000 matches, 0.09 ms/match
+Stronger home team (+10 attribute points), full mode: 1000 matches
+
+Metric                   Full       Fast    Target      Full  Fast  Match
+Goals / match              2.68       2.82    2.60–2.90   PASS  PASS  PASS
+Shots / team              13.10      12.83    11.00–14.00   PASS  PASS  PASS
+On target / team           4.51       4.52    4.00–5.00   PASS  PASS  PASS
+xG / match                 2.77       2.82    2.60–2.90   PASS  PASS  PASS
+Home possession %         55.81      50.00    48.00–52.00   FAIL  PASS  FAIL
+Pass accuracy %           79.45      81.98    78.00–85.00   PASS  PASS  FAIL
+Fouls / match             23.23      22.85    20.00–26.00   PASS  PASS  PASS
+Yellow / match             3.50       3.70    3.00–4.50   PASS  PASS  PASS
+Red / match                0.14       0.11    0.05–0.15   PASS  PASS  PASS
+Corners / match           10.03       9.77    9.00–11.00   PASS  PASS  PASS
+Home win %                49.10      42.00    41.00–47.00   FAIL  PASS  FAIL
+Draw %                    24.00      27.30    23.00–29.00   PASS  PASS  PASS
+Away win %                26.90      30.70    27.00–33.00   FAIL  PASS  PASS
+
+Stronger home win 75.9%, draw 15.7%, away win 8.4%.
+Full/Fast: target-range checks. Match: |full-fast| within explicit per-metric tolerance in tests/calibrate.mjs.

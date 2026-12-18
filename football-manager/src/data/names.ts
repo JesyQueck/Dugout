@@ -1,0 +1,4 @@
+/** Fictional, deliberately editable source lists. */
+export const FIRST_NAMES = ['Aren','Bren','Corin','Darin','Elian','Ferran','Galen','Halen','Ivor','Jorin','Kelan','Lorin','Maren','Nolan','Orin','Perrin','Quin','Rylan','Soren','Tavin','Ulric','Varen','Wylan','Xavian','Yoren','Zevan'];
+export const LAST_NAMES = ['Alder','Bramwell','Corvale','Dunmere','Ellery','Fenwick','Graysen','Harrow','Iverson','Kestrel','Larkspur','Merrick','Norwood','Oakley','Pryden','Quillan','Rookwood','Starling','Thorne','Umber','Vale','Westmere','Yarrow','Zephyr'];
+export const CLUB_NAMES = ['Alderhaven FC','Brackenford United','Cinderport Athletic','Dunvale City','Eastmere Rovers','Fairhaven FC','Glenwick Town','Highford Albion','Ironbridge United','Juniper Athletic','Kingsmere FC','Larkhaven City','Moonridge Rovers','Northvale United','Oakenshire FC','Pineford Athletic','Queensbridge City','Redhaven Town','Stonewick Albion','Westhaven Rovers'];

@@ -1,0 +1,3 @@
+Prototype league-only world; 21 divisions; fixtures: 380 full, 7600 fast; goals: 24187.
+Generation 0.46 s; simulation 74.13 s; direct rollover 0.52 s; total 75.10 s.
+Excludes cups, continental/international competitions, calendar effects, career integration, persistence and browser rendering.

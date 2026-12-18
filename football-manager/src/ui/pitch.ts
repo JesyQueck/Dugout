@@ -1,0 +1,16 @@
+import {BALANCE} from '../config/balance.js';
+import {avatar} from './avatar.js';
+import {roleScore} from './roleInfo.js';
+import type {CareerState} from '../game/career.js';
+import {FORMATIONS} from '../game/career.js';
+import type {PositionId, Player, Tactics, RoleId} from '../data/types.js';
+import type {PlayerStats} from '../simulation/match/types.js';
+
+const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+export function token(p:Player,position:PositionId,number:number,shirt:string,selected=false,role?:RoleId,rating?:number|null,interactive=true):string {
+ const familiar=p.positions.find(x=>x.position===position)?.familiarity??0;const condition=p.injury?'bad':p.condition>=80?'fit':p.condition>=65?'tired':'bad',label=`${p.name}, ${position}, condition ${Math.round(p.condition)} percent${rating!==undefined?`, match rating ${rating===null?'not yet rated':rating.toFixed(1)}`:''}`;
+ const inner=`<span class="token-face ${condition}">${avatar(p.id,p.name,p.age,'medium',shirt)}<b>${number}</b>${familiar<65||(role&&roleScore(p,role)<p.currentAbility-12)?'<i class="warn" title="Position or role fit">!</i>':''}</span><span class="token-name">${esc(p.name.split(' ').slice(-1)[0]||p.name)}</span><small>${position}</small>${rating!==undefined?`<span class="live-token-rating" aria-label="Match rating ${rating===null?'not yet available':rating.toFixed(1)}">${rating===null?'—':rating.toFixed(1)}</span>`:''}`;
+ return interactive?`<button type="button" class="pitch-token ${selected?'token-selected':''}" data-action="token" data-value="${esc(p.id)}" draggable="true" aria-label="${esc(label)}">${inner}</button>`:`<div class="pitch-token" role="img" aria-label="${esc(label)}">${inner}</div>`;
+}
+
+export function pitch(s:CareerState,selected='',ids=s.lineup.starters,override?:Tactics,liveRatings?:Record<string,PlayerStats>):string {const c=s.world.clubs[s.userClubId],t=override??c.tactics,slots=FORMATIONS[t.formation]??FORMATIONS['4-3-3'];const list=ids.map((id,i)=>{const p=s.world.players[id],position=t.playerRoles[id]?.position??slots[i]??p.primaryPosition;return {p,position,i};});return `<div class="pitch ${liveRatings?'live-match-pitch':''}" aria-label="Tactical formation"><div class="pitch-half"></div><div class="pitch-circle"></div><div class="penalty top"></div><div class="penalty bottom"></div><div class="goal top"></div><div class="goal bottom"></div><div class="press-zone" style="height:${Math.max(8,t.pressingIntensity*.4)}%"></div><div class="def-line" style="top:${78-t.defensiveLine*.45}%"><span>Defensive line</span></div><div class="width-arrow" style="width:${25+t.width*.65}%">← &nbsp; WIDTH &nbsp; →</div>${list.map((x)=>{const same=list.filter(z=>z.position===x.position),index=same.indexOf(x),pt=BALANCE.match.slotPositions[x.position],lane=index-(same.length-1)/2,left=Math.max(8,Math.min(92,(pt.y+lane*BALANCE.match.shapeSlotSpacing)/BALANCE.match.pitchWidth*100)),top=Math.max(16,Math.min(86,(1-pt.x/BALANCE.match.pitchLength)*100));return `<div class="token-position" style="left:${left}%;top:${top}%">${token(x.p,x.position,x.i+1,c.colors.primary,x.p.id===selected,t.playerRoles[x.p.id]?.role,liveRatings?(liveRatings[x.p.id]?.minutes?liveRatings[x.p.id].rating:null):undefined,!liveRatings)}</div>`;}).join('')}</div>`;}

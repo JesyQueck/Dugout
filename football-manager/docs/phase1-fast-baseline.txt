@@ -1,0 +1,11 @@
+Phase 1 baseline — each scenario: 500 full and 500 fast games; same seeds.
+Scenario | mode | goals/match | shots/match | yellow/match | red/match | home% | draw% | away%
+equal-balanced | full | 2.57 | 24.94 | 3.46 | 0.11 | 41.6 | 28.2 | 30.2
+equal-balanced | fast | 2.90 | 25.61 | 3.67 | 0.10 | 46.0 | 26.0 | 28.0
+home-stronger | full | 2.83 | 26.36 | 3.54 | 0.15 | 67.0 | 18.8 | 14.2
+home-stronger | fast | 3.07 | 25.87 | 3.68 | 0.09 | 62.0 | 22.2 | 15.8
+away-stronger | full | 2.36 | 24.58 | 3.58 | 0.14 | 16.0 | 27.6 | 56.4
+away-stronger | fast | 2.93 | 25.40 | 3.71 | 0.10 | 24.2 | 25.2 | 50.6
+equal-tactics | full | 2.57 | 26.77 | 3.53 | 0.15 | 59.2 | 24.4 | 16.4
+equal-tactics | fast | 2.90 | 25.61 | 3.67 | 0.10 | 46.0 | 26.0 | 28.0
+Baseline only; no fit applied. All games have home advantage; venue swaps are represented by strength sign, not neutral venues. Tactics case uses attacking/high press at home, defensive/low press away.

@@ -1,0 +1,9 @@
+/** Optional worker adapter. Core engine imports no browser APIs. */
+import { MatchEngine } from './engine.js';
+import { simulateFast } from './fast.js';
+import type { MatchInput, Side } from './types.js';
+import type { RoleId, Tactics } from '../../data/types.js';
+type Message = {type:'start';input:MatchInput}|{type:'fast';input:MatchInput}|{type:'run';until:number}|{type:'next'}|{type:'finish'}|{type:'tactics';side:Side;tactics:Tactics}|{type:'sub';side:Side;outId:string;inId:string}|{type:'role';playerId:string;role:RoleId}|{type:'talk';side:Side;talk:'encourage'|'calm'|'demand'};
+const scope=globalThis as unknown as {onmessage:((e:{data:Message})=>void)|null;postMessage:(value:unknown,transfer?:ArrayBuffer[])=>void};
+let engine:MatchEngine|undefined;
+scope.onmessage=({data})=>{try {if(data.type==='start'){engine=new MatchEngine(data.input);scope.postMessage({ok:true,state:engine.state});return;}if(data.type==='fast'){scope.postMessage({ok:true,result:simulateFast(data.input)});return;}if(!engine)throw new Error('Start a match first');switch(data.type){case 'run':engine.runUntil(data.until);break;case 'next':engine.runUntilNextKeyEvent();break;case 'finish':engine.finish();break;case 'tactics':engine.applyTactics(data.side,data.tactics);break;case 'sub':engine.makeSubstitution(data.side,data.outId,data.inId);break;case 'role':engine.changeRole(data.playerId,data.role);break;case 'talk':engine.teamTalk(data.side,data.talk);break;}if(engine.state.phase==='full-time'){const result=engine.finish();if(result.snapshots){const frames=result.snapshots.frames.slice();const transferable={...result,snapshots:{...result.snapshots,frames}};scope.postMessage({ok:true,state:engine.state,result:transferable},[frames.buffer]);}else scope.postMessage({ok:true,state:engine.state,result});}else scope.postMessage({ok:true,state:engine.state});}catch(error){scope.postMessage({ok:false,error:error instanceof Error?error.message:String(error)});}};

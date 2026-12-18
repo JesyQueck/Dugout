@@ -1,0 +1,18 @@
+# Dependencies and generated TypeScript output
+node_modules/
+dist/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tooling and OS files
+.DS_Store
+Thumbs.db
+*.log
+.playwright/
+test-results/
+playwright-report/

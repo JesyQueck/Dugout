@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {generateWorld} from '../dist/data/worldGenerator.js';
+import {nationalSquad,internationalBreak} from '../dist/simulation/world/international.js';
+import {BALANCE} from '../dist/config/balance.js';
+const w=generateWorld(24),players=Object.values(w.players),ids=nationalSquad(players,'Northland'),rules=BALANCE.worldCompetitions.international;
+assert.equal(ids.length,rules.squadSize);assert(ids.every(id=>w.players[id].nationality==='Northland'));assert(ids.filter(id=>w.players[id].primaryPosition==='GK').length>=rules.minimumGoalkeepers);assert.deepEqual(nationalSquad([...players].reverse(),'Northland'),ids);assert.deepEqual(nationalSquad(players,'Unknown'),[]);
+const date='2026-10-01',before=w.players[ids[0]].condition,effects=internationalBreak(players,ids,date,77);assert.equal(effects[0].condition,Math.max(rules.minimumCondition,before-rules.breakConditionCost));assert.equal(w.players[ids[0]].condition,before);assert.deepEqual(effects,internationalBreak(players,ids,date,77));assert.deepEqual(effects,internationalBreak(players,[...ids].reverse(),date,77).reverse());assert.throws(()=>internationalBreak(players,['missing'],date,77));
+const injured=structuredClone(players);injured.find(p=>p.id===ids[0]).injury={type:'knock',bodyPart:'leg',severity:10,weeksOut:1,date};assert(!nationalSquad(injured,'Northland').includes(ids[0]));
+const candidates=players.filter(p=>p.primaryPosition!=='GK').slice(0,2).map(p=>structuredClone(p));candidates[0].currentAbility=90;candidates[0].form=0;candidates[1].currentAbility=30;candidates[1].form=0;assert.equal(nationalSquad(candidates,'Northland')[0],candidates[0].id);
+console.log('Phase 1 national squad and deterministic break-effects helpers passed.');

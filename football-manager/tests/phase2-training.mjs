@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {generateWorld} from '../dist/data/worldGenerator.js';
+import {trainWeek} from '../dist/simulation/training/weekly.js';
+const w=generateWorld(17),club=w.clubs[w.league.clubs[0]],p=structuredClone(w.players[club.squad.find(id=>w.players[id].primaryPosition==='CM')]);p.potentialAbility=100;p.hidden.professionalism=90;p.condition=75;
+const staff=club.staff.map(id=>w.staff[id]),coach=structuredClone(staff.find(s=>s.role==='first-team-coach')),fitness=structuredClone(staff.find(s=>s.role==='fitness-coach'));const weak=structuredClone(coach),strong=structuredClone(coach);weak.ratings.coachingAbility=20;strong.ratings.coachingAbility=90;
+const plan={category:'technical',intensity:'normal',facilities:80,date:'2026-09-01',seed:123};
+const poor=trainWeek(p,[weak,fitness],plan),good=trainWeek(p,[strong,fitness],plan);assert(good.attributeGain>poor.attributeGain);assert.deepEqual(good,trainWeek(p,[strong,fitness],plan));assert.equal(p.condition,75);assert.equal(p.attributes.passing,w.players[p.id].attributes.passing);
+const tired=trainWeek(p,[strong,fitness],{...plan,intensity:'heavy'});assert(tired.player.condition<good.player.condition);
+const low=structuredClone(fitness),high=structuredClone(fitness);low.ratings.fitnessKnowledge=20;high.ratings.fitnessKnowledge=95;assert(trainWeek(p,[strong,high],plan).player.condition>trainWeek(p,[strong,low],plan).player.condition);
+let worse=0,better=0;const phys=structuredClone(staff.find(s=>s.role==='physio')),a=structuredClone(phys),b=structuredClone(phys);a.ratings.physiotherapyKnowledge=0;b.ratings.physiotherapyKnowledge=100;p.hidden.injuryProneness=100;for(let i=0;i<5000;i++){const cfg={...plan,seed:i};worse+=Number(trainWeek(p,[strong,a],cfg).injured);better+=Number(trainWeek(p,[strong,b],cfg).injured)}assert(worse>better);
+const capped=structuredClone(p);capped.potentialAbility=capped.currentAbility;assert.equal(trainWeek(capped,[strong],plan).attributeGain,0);
+assert.throws(()=>trainWeek(p,[strong],{...plan,facilities:1000}));console.log(`Phase 2 training prototype: stronger coach, fitness/recovery, medical risk (${worse} vs ${better}), determinism and potential cap passed.`);

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {conferenceStages,splitStages,aperturaClausuraStages,drawKnockout,resolveTie} from '../dist/simulation/world/formats.js';
+const clubs=Array.from({length:8},(_,i)=>`club-${i+1}`);
+const stages=splitStages(clubs,[4,4],2);assert.equal(stages.length,2);assert(stages.every(s=>s.fixtures.length===12));assert(stages[0].fixtures.every(f=>clubs.slice(0,4).includes(f.homeClubId)&&clubs.slice(0,4).includes(f.awayClubId)));assert.throws(()=>splitStages(clubs,[3,4],2));
+const conf=conferenceStages([clubs.slice(0,4),clubs.slice(4)],1);assert(conf.every(x=>x.fixtures.length===6));assert.throws(()=>conferenceStages([clubs,clubs],1));
+const halves=aperturaClausuraStages(clubs,1);assert.equal(halves.length,2);assert(halves.every(s=>s.fixtures.length===28));
+const draw=drawKnockout(clubs,42);assert.deepEqual(draw,drawKnockout(clubs,42));assert.equal(draw.matches.length,4);assert.equal(new Set(draw.matches.flatMap(m=>[m.homeId,m.awayId])).size,8);assert.equal(drawKnockout(clubs.slice(0,7),7).byes.length,1);
+const base={homeId:'a',awayId:'b',regulation:{home:0,away:0},replayAllowed:true};
+assert.deepEqual(resolveTie(base),{kind:'replay'});assert.deepEqual(resolveTie({...base,replay:{home:2,away:1}}),{kind:'winner',winnerId:'b',decidedBy:'replay'});assert.deepEqual(resolveTie({...base,replay:{home:0,away:0}}),{kind:'extra-time'});assert.deepEqual(resolveTie({...base,replay:{home:0,away:0},extraTime:{home:0,away:0}}),{kind:'penalties'});assert.deepEqual(resolveTie({...base,replay:{home:0,away:0},extraTime:{home:0,away:0},penalties:{home:4,away:5}}),{kind:'winner',winnerId:'a',decidedBy:'penalties'});assert.throws(()=>resolveTie({...base,penalties:{home:4,away:5}}));
+console.log('Phase 1 format helpers: split, conferences, halves, draws, replay and tie resolution passed.');

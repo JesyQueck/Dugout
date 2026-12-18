@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {generateWorld} from '../dist/data/worldGenerator.js';
+import {recordViewing,scoutingReport} from '../dist/simulation/scouting/reports.js';
+const w=generateWorld(42),p=w.players[w.clubs[w.league.clubs[0]].squad[0]],scout=structuredClone(Object.values(w.staff).find(s=>s.role==='scout'));scout.ratings.judgingAbility=65;
+let k={playerId:p.id,scoutId:scout.id,viewings:0,seed:42};const first=scoutingReport(p,scout,k,'rival');for(let i=0;i<4;i++)k=recordViewing(k);const later=scoutingReport(p,scout,k,'rival');assert(later.attributes.passing.high-later.attributes.passing.low<first.attributes.passing.high-first.attributes.passing.low);assert.deepEqual(later,scoutingReport(p,scout,k,'rival'));
+const own=scoutingReport(p,scout,k,p.clubId);assert.equal(own.attributes.passing.low,p.attributes.passing);assert.equal(own.attributes.passing.high,p.attributes.passing);assert(own.fullyKnown);
+const bad=structuredClone(scout),good=structuredClone(scout);bad.ratings.judgingAbility=15;good.ratings.judgingAbility=95;const b=scoutingReport(p,bad,k,'rival').attributes.passing,g=scoutingReport(p,good,k,'rival').attributes.passing;assert(g.high-g.low<b.high-b.low);assert.throws(()=>scoutingReport(p,scout,{...k,playerId:'other'},'rival'));console.log('Phase 3 scouting prototype: narrowing ranges, judging quality, deterministic reports and own-team visibility passed.');

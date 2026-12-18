@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {newCareer,availableClubs,advance,assignScout,stopScouting,migrateCareer} from '../dist/game/career.js';
+const s=newCareer(42,availableClubs(42)[0].id,'Tester'),opponent=Object.values(s.world.clubs).find(c=>c.id!==s.userClubId),target=opponent.squad[0];assert.equal(s.version,10);const old=structuredClone(s);old.version=2;delete old.scouting;assert.deepEqual(migrateCareer(old).scouting,{});old.version=1;delete old.training;assert.equal(migrateCareer(old).version,10);
+assert.throws(()=>assignScout(s,s.world.clubs[s.userClubId].squad[0]));assignScout(s,target);assert.equal(s.scouting[target].viewings,0);assert(s.scouting[target].active);assert.throws(()=>assignScout(s,target));
+s.world.season.fixtures.filter(f=>f.round===1).forEach(f=>f.date='2026-08-11');advance(s);assert.equal(s.scouting[target].viewings,2);assert(s.inbox.some(m=>m.subject==='Scouting update'));let oldViews=s.scouting[target].viewings;advance(s);assert.equal(s.scouting[target].viewings,oldViews);stopScouting(s,target);assert.equal(s.scouting[target].active,false);assignScout(s,target);assert.equal(s.scouting[target].viewings,oldViews);assert.equal(s.scouting[target].active,true);
+console.log('Phase 3 career: assignment, weekly knowledge, cancellation and v1/v2 save migrations passed.');

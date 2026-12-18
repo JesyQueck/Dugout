@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {advanceInternational} from '../dist/simulation/world/calendarTournament.js';
+import {newCareer,availableClubs,migrateCareer,startNextSeason} from '../dist/game/career.js';
+const empty=advanceInternational(undefined,'2027-01-01','2027-12-31');assert.equal(Object.keys(empty.tournaments).length,0);
+let state=advanceInternational(undefined,'2028-05-31','2028-06-01');assert.equal(state.tournaments['2028'].games.length,4);assert.equal(state.tournaments['2028'].competition.phase,'groups');
+for(const [from,to,count] of [['2028-06-01','2028-06-06',8],['2028-06-06','2028-06-11',12],['2028-06-11','2028-06-16',14],['2028-06-16','2028-06-21',15]]){state=advanceInternational(state,from,to);assert.equal(state.tournaments['2028'].games.length,count)}
+assert.equal(state.tournaments['2028'].competition.phase,'complete');assert(state.tournaments['2028'].competition.championId);assert.deepEqual(state,advanceInternational(undefined,'2028-05-31','2028-06-21'));assert.deepEqual(state,advanceInternational(state,'2028-06-21','2028-07-01'));assert.equal(advanceInternational(state,'2029-01-01','2029-12-31').tournaments['2029'],undefined);
+assert.notDeepEqual(state,advanceInternational(undefined,'2028-05-31','2028-06-21',43));
+const later=advanceInternational(state,'2032-05-31','2032-06-30');assert.equal(later.tournaments['2032'].games.length,15);assert.equal(state.tournaments['2032'],undefined);
+const career=newCareer(42,availableClubs(42)[0].id,'Tester');assert.equal(career.version,10);const prior=structuredClone(career);prior.version=3;delete prior.international;assert.deepEqual(migrateCareer(prior).international,{tournaments:{}});
+career.world.season.year='2027/28';career.currentDate='2028-05-15';for(const f of career.world.season.fixtures)Object.assign(f,{played:true,homeScore:0,awayScore:0});startNextSeason(career);assert.equal(career.currentDate,'2028-08-01');assert.equal(career.international.tournaments['2028'].games.length,15);assert(career.inbox.some(m=>m.subject==='International competition'));console.log('PASS calendar tournament: dates, deterministic progression, champions, four-year cycle, off-season rollover and v3 migration');
